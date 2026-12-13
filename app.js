@@ -37,6 +37,7 @@ function initAnimations() {
       return;
     }
     if (!video.hasAttribute('src')) video.src = video.dataset.videoSrc;
+    if (!video.paused) return;
     video.play().catch(() => {
       // Algunos navegadores o modos de ahorro impiden autoplay; se mantiene el póster.
     });
@@ -44,6 +45,7 @@ function initAnimations() {
   videos.forEach(video => {
     video.muted = true;
     video.addEventListener('error', () => {
+      if (failed.has(video)) return;
       failed.add(video);
       video.pause();
       video.removeAttribute('src');
@@ -719,16 +721,14 @@ const paperCompareToggle=$('#paper-compare-toggle');
 const paperComparePanel=$('#paper-compare-panel');
 const paperCompareList=$('#paper-compare-list');
 const paperByWeight=materialGroups.hojas.choices.filter(item=>item.paperProfile?.type==='paper');
-function weightIndex(grams){return 1+9*(grams-108)/(250-108);}
-function weightIndexLabel(grams){return weightIndex(grams).toFixed(1).replace('.',',');}
 if(paperCompareList){
   paperByWeight.forEach(choice=>{
     const profile=choice.paperProfile;
     const row=makeElement('button','paper-comparison-item');
     row.type='button';
-    row.setAttribute('aria-label',`${choice.name}, ${profile.grams} gramos por metro cuadrado, índice ${weightIndexLabel(profile.grams)} de 10. ${profile.advantage}. Abrir ficha.`);
+    row.setAttribute('aria-label',`${choice.name}, ${profile.grams} gramos por metro cuadrado. ${profile.advantage}. Abrir ficha.`);
     const top=makeElement('div','paper-comparison-top');
-    top.append(makeElement('strong','paper-comparison-name',choice.name),makeElement('span','paper-comparison-value',`${profile.grams} g/m² · ${weightIndexLabel(profile.grams)}/10`));
+    top.append(makeElement('strong','paper-comparison-name',choice.name),makeElement('span','paper-comparison-value',`${profile.grams} g/m²`));
     const track=makeElement('span','paper-comparison-track');
     const fill=makeElement('i','paper-comparison-fill');
     fill.style.width=`${(profile.grams/250*100).toFixed(2)}%`;
@@ -1484,7 +1484,6 @@ function renderPaperProperties(profile){
     const body=makeElement('div','material-data-group');
     body.appendChild(metricLine('Gramaje',`${profile.grams} g/m²`));
     body.appendChild(numericalTrack(profile.grams,PAPER_GRAM_MIN,PAPER_GRAM_MAX,'g/m²'));
-    body.appendChild(makeElement('span','material-gram-index',`Índice ${weightIndexLabel(profile.grams)}/10`));
     dialogBars.appendChild(body);
     if(profile.type==='paper'){
       dialogBars.appendChild(optionScale('Acabado',['Mate','Brillante'],profile.finish));
@@ -1549,12 +1548,12 @@ function renderGlitterProperties(profile){
 function openShowcase(type,key) {
   if(!dialog || typeof dialog.showModal!=='function')return;
   let group,selected=0;
-  if(type==='product')group=productGroups[key];
-  else {
+  if(type==='product' && Object.hasOwn(productGroups,key))group=productGroups[key];
+  else if(type==='material'){
     group=allMaterialGroups.find(g=>g.choices.some(choice=>choice.key===key));
     if(group)selected=group.choices.findIndex(choice=>choice.key===key);
   }
-  if(!group)return;
+  if(!group || !group.choices?.length || dialog.open)return;
   currentShowcaseType=type;
   const singleMaterial=type==='material';
   // Mismo componente para ambos catálogos; la información sí cambia por ficha.
@@ -1777,7 +1776,7 @@ function renderQuoteDetails(){
   detailsFields.replaceChildren();
   const category=productSelect.value;
   if(!category)return;
-  (QUOTE_EXTRA[category]||QUOTE_EXTRA.Otro).forEach(definition=>{
+  (Object.hasOwn(QUOTE_EXTRA,category) ? QUOTE_EXTRA[category] : QUOTE_EXTRA.Otro).forEach(definition=>{
     detailsFields.appendChild(makeQuoteField(definition));
   });
 }
@@ -1868,7 +1867,7 @@ if(form && productSelect && destinationSelect && detailsToggle && detailsPanel &
     clearQuoteError();
     hideQuoteResult();
     const product=productSelect.value.trim();
-    if(!product){showQuoteError('Elegí qué te gustaría crear.',productSelect);return;}
+    if(!Object.hasOwn(QUOTE_EXTRA,product)){showQuoteError('Elegí qué te gustaría crear.',productSelect);return;}
     const productName=quoteSelectedValue(productSelect,$('#producto-otro'),'Producto');
     if(productName===null)return;
     if(destinationSelect.value==='Otro' && !cleanWhatsappText($('#destino-otro').value)){

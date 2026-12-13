@@ -469,7 +469,10 @@ body { background: #fff; }
 .hero--editorial .hero-actions { display: flex; justify-content: flex-start; gap: 13px; flex-wrap: wrap; }
 .hero--editorial .hero-actions .btn { min-height: 54px; font-size: .86rem; }
 .hero--editorial .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; align-self: center; }
-.hero--editorial .hero-sofa-clip { display: block; width: min(112%,790px); max-width: none; height: auto; object-fit: contain; position: relative; z-index: 1; background-color: #fff; filter: none; box-shadow: none; transform: none; border: 0; outline: none; clip-path: inset(2px); }
+.hero--editorial .hero-video-frame { position: relative; isolation: isolate; flex: 0 0 auto; min-width: 0; width: min(112%,790px); max-width: none; background: #fff; }
+.hero--editorial .hero-sofa-clip { display: block; width: 100%; max-width: none; height: auto; object-fit: contain; position: relative; z-index: 1; background-color: #fff; filter: none; box-shadow: none; transform: none; border: 0; outline: none; }
+/* Independent opaque overlay covers video compositor seams at fractional zoom. */
+.hero--editorial .hero-video-frame::after { content: ""; position: absolute; inset: -3px; border: 8px solid #fff; z-index: 2; pointer-events: none; }
 .about.about--v2 { display: flex; align-items: center; padding: 110px 0 122px; overflow: hidden; }
 .about--v2 .about-grid-v2 { width: min(1160px,calc(100% - 112px)); max-width: 1160px; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(45px,5.3vw,92px); align-items: center; min-height: 570px; position: relative; z-index: 1; }
 .about--v2 .about-photo-new.about-photo-compact { width: min(100%,460px); max-width: 460px; margin: auto; }
@@ -481,7 +484,7 @@ body { background: #fff; }
 @media (max-width:1100px) {
   .hero--editorial .hero-inner-v2 { width: calc(100% - 64px); gap: 16px; }
   .hero--editorial h1 { font-size: clamp(4.35rem,7.4vw,7.1rem); }
-  .hero--editorial .hero-sofa-clip { width: 110%; }
+  .hero--editorial .hero-video-frame { width: 110%; }
   .about--v2 .about-grid-v2 { width: calc(100% - 80px); gap: 38px; }
 }
 @media (max-width:800px) {
@@ -490,7 +493,7 @@ body { background: #fff; }
   .hero--editorial .hero-copy-v2 { padding: 0; }
   .hero--editorial h1 { font-size: clamp(4.3rem,12vw,7.2rem); }
   .hero--editorial .hero-visual { max-width: 650px; margin: 0 auto; }
-  .hero--editorial .hero-sofa-clip { width: 100%; max-width: 650px; }
+  .hero--editorial .hero-video-frame { width: 100%; max-width: 650px; }
   .about--v2 .about-grid-v2 { grid-template-columns: 1fr; width: min(600px,calc(100% - 64px)); gap: 42px; min-height: 0; }
   .about--v2 .about-photo-new.about-photo-compact { width: min(100%,360px); max-width: 360px; }
   .about--v2 .about-grid-v2 .about-copy { text-align: center; margin-inline: auto; }
@@ -505,7 +508,7 @@ body { background: #fff; }
   .hero--editorial .hero-actions { gap: 10px; }
   .hero--editorial .hero-actions .btn { width: auto; min-height: 47px; font-size: .75rem; padding: 11px 8px; flex: 1 1 145px; gap: 8px; }
   .hero--editorial .hero-visual { width: 100%; }
-  .hero--editorial .hero-sofa-clip { width: 107%; max-width: none; }
+  .hero--editorial .hero-video-frame { width: 107%; max-width: none; }
   .about--v2 .about-grid-v2 { width: calc(100% - 42px); gap: 33px; }
   .about--v2 .about-photo-new.about-photo-compact { width: min(88%,310px); max-width: 310px; }
   .about--v2 .about-copy h2 { margin-bottom: 21px; }
@@ -519,7 +522,7 @@ body { background: #fff; }
 .about.about--v2 { position: relative; isolation: isolate; background-color: #fff; background-image: url('assets/nosotros-esquina-arriba-izquierda.webp'),
     url('assets/nosotros-esquina-arriba-derecha.webp'),
     url('assets/nosotros-esquina-abajo-izquierda.webp'),
-    url('assets/nosotros-esquina-abajo-derecha.webp'); background-repeat: no-repeat; background-position: left top,right top,left bottom,right bottom; background-size: clamp(290px,28vw,540px) auto,
+    url('assets/nosotros-esquina-abajo-derecha.webp?v=20261208-navidad-1'); background-repeat: no-repeat; background-position: left top,right top,left bottom,right bottom; background-size: clamp(290px,28vw,540px) auto,
     clamp(280px,26vw,490px) auto,
     clamp(235px,21vw,405px) auto,
     clamp(270px,24vw,455px) auto; min-height: clamp(750px,83svh,855px); padding-block: 95px 98px; }
@@ -774,7 +777,6 @@ body, button, input, select, textarea, option { font-family: var(--font-tamarind
 .paper-comparison-track { width: 100%; display: block; background: #ece5de; border-radius: 999px; overflow: hidden; height: 8px; }
 .paper-comparison-fill { display: block; height: 100%; border-radius: inherit; background: var(--orange); }
 .paper-comparison-benefit { color: #71554a; font-size: .7rem; line-height: 1.35; }
-.material-gram-index { color: #98674d; font-size: .68rem; font-weight: 800; display: block; margin-top: -3px; text-align: right; }
 .material-data-track .material-data-fill { background: var(--orange); }
 .material-data-indicator { background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
 @media (max-width:800px) {
@@ -796,7 +798,7 @@ body, button, input, select, textarea, option { font-family: var(--font-tamarind
 #materiales.paper-guide-section { position: relative; isolation: isolate; overflow: hidden; background: #fff; background-image: none; padding-bottom: clamp(225px,28.8vw,560px); }
 #materiales.paper-guide-section::after { content: ""; position: absolute; inset-inline: 0; pointer-events: none; z-index: 0; background-color: transparent; background-repeat: no-repeat; }
 
-#materiales.paper-guide-section::after { bottom: 0; height: 29.425vw; background-image: url("assets/fondo-materiales-inferior.webp"); background-size: 100% auto; background-position: center calc(100% - 18px + 1.85546875vw); }
+#materiales.paper-guide-section::after { bottom: 0; height: 29.425vw; background-image: url("assets/fondo-materiales-inferior.webp?v=20261208-navidad-1"); background-size: 100% auto; background-position: center calc(100% - 18px + 1.85546875vw); }
 #materiales.paper-guide-section > .wrap { position: relative; z-index: 1; }
 @media (min-width:801px) {
   #materiales .paper-guide-foot { margin-left: clamp(160px,20vw,270px); }
@@ -804,7 +806,7 @@ body, button, input, select, textarea, option { font-family: var(--font-tamarind
 @media (max-width:600px) {
   #materiales.paper-guide-section { padding-bottom: 275px; }
 
-  #materiales.paper-guide-section::after { height: 260px; background-image: url("assets/fondo-materiales-inferior-izq-movil.webp"),
+  #materiales.paper-guide-section::after { height: 260px; background-image: url("assets/fondo-materiales-inferior-izq-movil.webp?v=20261208-navidad-1"),
       url("assets/fondo-materiales-inferior-der-movil.webp"); background-size: min(59vw,255px) auto,min(64vw,290px) auto; background-position: left calc(100% - 10px),right calc(100% - 10px); }
   #materiales .paper-guide-foot { margin-left: 0; }
 }
@@ -1091,7 +1093,7 @@ body, button, input, select, textarea, option { font-family: var(--font-tamarind
   .footer--violet .footer-contact-icon, .footer--violet .footer-email, .float-actions .to-top-float { transition: none; }
 }
 #presupuesto .quote-video-wrap { width: 100%; margin: 12px auto 0; display: flex; justify-content: center; align-items: center; }
-#presupuesto .quote-idea-video { display: block; width: clamp(200px,19vw,263px); max-width: 100%; height: auto; aspect-ratio: 744/1236; object-fit: contain; border: 0; background: transparent; pointer-events: none; }
+#presupuesto .quote-idea-video { display: block; width: clamp(200px,19vw,263px); max-width: 100%; height: auto; aspect-ratio: 1240/1668; object-fit: contain; border: 0; background: transparent; pointer-events: none; }
 @media (max-width:800px) {
   #presupuesto .quote-idea-video { width: 235px; }
 }
@@ -1294,4 +1296,142 @@ body, button, input, select, textarea, option { font-family: var(--font-tamarind
 }
 @media (prefers-reduced-motion:reduce) {
   .tamarindo-helper-cta, .tamarindo-helper-avatar { transition: none; }
+}
+
+/* Navidad 2026: guirnalda decorativa, sin interferir con la navegacion. */
+.site-header--navidad {
+  /* La imagen recortada mantiene su proporcion original. */
+  overflow: visible;
+}
+.site-header--navidad .header-inner { position: relative; z-index: 2; }
+.site-header--navidad .christmas-garland {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; max-width: none; height: auto;
+  transform: translateY(65%); object-fit: contain; display: block; z-index: 1; pointer-events: none; user-select: none;
+}
+/* El nuevo video conserva su proporcion nativa y comparte el naranja del apartado.
+   Un fundido suave solo en los margenes evita que se note el rectangulo del MP4. */
+:root { --quote-idea-bg: #fe6400; }
+#presupuesto.quote-section { background: var(--quote-idea-bg); }
+.quote-wave svg path { fill: var(--quote-idea-bg); }
+#presupuesto .quote-video-wrap { background: transparent; }
+#presupuesto .quote-idea-video {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3.5%, #000 96.5%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 3.5%, #000 96.5%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 800px) {
+  .site-header--navidad .header-inner { position: static; }
+  .site-header--navidad .nav { z-index: 3; }
+  .site-header--menu-open .christmas-garland { visibility: hidden; }
+}
+
+/* Keep the decorative end ornaments clear of the brand and the CTA. */
+@media (min-width:1101px) {
+  .site-header--navidad .header-inner { width: min(1240px, calc(100% - 2 * clamp(80px, 7.3vw, 106px))); }
+}
+
+/* Navidad: luces mas pequenas, sin comprimir ni estirar las ilustraciones. */
+.site-header--navidad .christmas-garland--symmetric {
+  display: flex;
+}
+.christmas-garland--symmetric .garland-half {
+  display: block;
+  flex: 0 0 50%;
+  width: 50%;
+  min-width: 0;
+  overflow: hidden;
+}
+.christmas-garland--symmetric .garland-half img {
+  display: block;
+  width: var(--garland-half-scale);
+  max-width: none;
+  height: auto;
+  margin-left: calc(100% - var(--garland-half-scale));
+}
+.christmas-garland--symmetric .garland-half--left {
+  transform: scaleX(-1);
+}
+html { scroll-padding-top: calc(110px + clamp(18px, 3.2vw, 45px)); }
+@media (max-width: 800px) {
+  html { scroll-padding-top: calc(104px + clamp(16px, 4.5vw, 34px)); }
+}
+
+/* Ajusta la union central a un solo foquito simetrico. */
+.christmas-garland--symmetric { --garland-half-scale: 201.5%; }
+@media (min-width: 801px) { .christmas-garland--symmetric { --garland-half-scale: 200.45%; } }
+@media (min-width: 1200px) { .christmas-garland--symmetric { --garland-half-scale: 200.8%; } }
+@media (min-width: 1600px) { .christmas-garland--symmetric { --garland-half-scale: 200.38%; } }
+
+/* Navidad 2026: el arte ocupa el catalogo completo, sin cambiar su flujo.
+   El trineo mantiene sus proporciones; solo la estela se adapta a la altura. */
+#universo .universe-art--christmas {
+  --sleigh-w: min(43vw, 495px);
+  --sleigh-right: clamp(14px, 2.4vw, 46px);
+  --sleigh-top: 12px;
+  --cloud-w: clamp(170px, 22vw, 410px);
+  --trail-w: clamp(38px, 5.3vw, 98px);
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: hidden; contain: layout; pointer-events: none;
+}
+#universo .universe-art--christmas > img {
+  position: absolute; display: block; height: auto; max-width: none;
+  margin: 0; transform: none; clip-path: none; mask-image: none;
+  -webkit-mask-image: none; top: auto; left: auto; right: auto; bottom: auto;
+}
+#universo .universe-art--christmas > .christmas-art-sleigh {
+  width: var(--sleigh-w); right: var(--sleigh-right); top: var(--sleigh-top);
+}
+#universo .universe-art--christmas > .christmas-art-cloud {
+  width: var(--cloud-w); left: 0; bottom: 0;
+}
+#universo .universe-art--christmas > .christmas-art-stars-left {
+  width: clamp(48px, 6.2vw, 115px); left: 1.4%; top: 190px;
+}
+#universo .universe-art--christmas > .christmas-art-stars-bottom {
+  width: clamp(64px, 8vw, 140px); right: 2.5%; bottom: 42px;
+}
+.christmas-flight-trail {
+  position: absolute; display: block; overflow: visible;
+}
+.christmas-flight-trail path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.christmas-trail-fill { stroke: url(#christmas-trail-color); }
+.christmas-trail-dashes { stroke: #ed301c; stroke-width: clamp(3px,.37vw,7px); stroke-dasharray: 12 11; }
+@media (min-width: 581px) and (max-width: 1100px) {
+  #universo .universe-art--christmas { --sleigh-w: min(40vw, 435px); --sleigh-top: 10px; }
+  #universo .universe-art--christmas > .christmas-art-stars-left { top: 235px; width: 40px; left: 0; }
+}
+@media (min-width: 581px) and (max-width: 800px) {
+  #universo .universe-art--christmas { --sleigh-w: min(37vw, 300px); --sleigh-right: 8px; }
+  #universo .section-header > div { position: relative; }
+}
+@media (max-width: 580px) {
+  #universo .universe-art--christmas {
+    --sleigh-w: min(92vw, 400px); --sleigh-top: 8px; --sleigh-right: 4vw;
+    --cloud-w: 42vw; --trail-w: 32px;
+  }
+  #universo .universe-art--christmas > .christmas-art-stars-left { width: 30px; left: 5px; top: 245px; }
+  #universo .universe-art--christmas > .christmas-art-stars-bottom { width: 52px; bottom: 14px; right: 7px; }
+  #universo .section-header > div { background: none; }
+  .christmas-trail-dashes { stroke-dasharray: 7 8; }
+}
+
+/* La estela pasa por debajo de las siluetas, sin uniones rectangulares. */
+#universo .universe-art--christmas > .christmas-art-sleigh { clip-path: url(#christmas-sleigh-clip); mix-blend-mode: multiply; }
+#universo .universe-art--christmas > .christmas-art-cloud { clip-path: url(#christmas-cloud-clip); }
+#universo .universe-art--christmas > .christmas-art-mobile { display: none; }
+.christmas-flight-trail {
+  left: calc(var(--cloud-w) * .29);
+  top: calc(var(--sleigh-top) + var(--sleigh-w) * .56);
+  bottom: calc(var(--cloud-w) * .28);
+  width: calc(100% - var(--sleigh-right) - var(--sleigh-w) * .80 - var(--cloud-w) * .29);
+  height: calc(100% - var(--sleigh-top) - var(--sleigh-w) * .56 - var(--cloud-w) * .28);
+}
+.christmas-trail-glow { stroke: #dfff78; stroke-width: calc(var(--trail-w) * 1.23); opacity: .46; filter: blur(6px); }
+.christmas-trail-rim { stroke: #d8f96e; stroke-width: var(--trail-w); }
+.christmas-trail-fill { stroke-width: calc(var(--trail-w) * .82); }
+@media (max-width: 580px) {
+  #universo .universe-art--christmas > img:not(.christmas-art-mobile), #universo .christmas-flight-trail { display: none; }
+  #universo .universe-art--christmas > .christmas-art-mobile { display: block; width: min(100%, 470px); top: 0; left: 50%; transform: translateX(-50%); }
 }

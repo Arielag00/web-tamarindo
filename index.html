@@ -9,23 +9,37 @@
 <meta content="website" property="og:type"/>
 <meta content="Tamarindo · Lo común aburre" property="og:title"/>
 <meta content="Hacemos que tus ideas se vean como las imaginaste. Papelería, stickers, packaging y más, diseñados para vos." property="og:description"/>
-<meta content="assets/portada.jpg" property="og:image"/>
+<meta content="assets/portada.jpg?v=20261208-navidad-1" property="og:image"/>
 <meta content="light" name="color-scheme"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<meta content="default-src 'self'; media-src 'self'; img-src 'self'; font-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
+<meta content="default-src 'none'; media-src 'self'; img-src 'self'; font-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
 <title>Tamarindo · Lo común aburre | Papelería personalizada</title>
-<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="assets/favicon.png?v=20261208-navidad-1" rel="icon" type="image/png"/>
 <link href="tipografia.css" rel="stylesheet"/>
-<link href="styles.css" rel="stylesheet"/>
-<script defer="" src="app.js"></script>
+<link href="styles.css?v=20261213-audit-1" rel="stylesheet"/>
+<script defer="" src="app.js?v=20261213-audit-1"></script>
 </head>
 <body id="inicio">
 <a class="skip-link" href="#contenido">Ir al contenido</a>
-<header class="site-header">
+<header class="site-header site-header--navidad">
 <div class="header-inner wrap">
 <a aria-label="Tamarindo — volver al inicio" class="brand" href="#inicio"><img alt="Tamarindo" height="276" src="assets/logo-tamarindo-nav-legible.webp" width="1483"/></a>
 <button aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú" class="nav-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="Menú principal" class="nav" id="primary-nav"><a href="#nosotros">Nosotros</a><a href="#universo">Qué hacemos</a><a href="#materiales">Materiales</a><a class="nav-cta" href="#presupuesto">¡Quiero algo único!</a></nav>
+</div>
+<div class="christmas-garland christmas-garland--symmetric" aria-hidden="true">
+  <picture class="garland-half garland-half--left">
+  <source media="(min-width: 1600px)" srcset="assets/guirnalda-navidad-extrafina.webp?v=20261208-navidad-6" width="4269" height="154"/>
+  <source media="(min-width: 1200px)" srcset="assets/guirnalda-navidad-fina.webp?v=20261208-navidad-6" width="3501" height="154"/>
+  <source media="(min-width: 801px)" srcset="assets/guirnalda-navidad-mediana.webp?v=20261208-navidad-6" width="2733" height="154"/>
+  <img src="assets/guirnalda-navidad.webp?v=20261208-navidad-3" width="1965" height="154" alt="" decoding="async"/>
+  </picture>
+  <picture class="garland-half garland-half--right">
+  <source media="(min-width: 1600px)" srcset="assets/guirnalda-navidad-extrafina.webp?v=20261208-navidad-6" width="4269" height="154"/>
+  <source media="(min-width: 1200px)" srcset="assets/guirnalda-navidad-fina.webp?v=20261208-navidad-6" width="3501" height="154"/>
+  <source media="(min-width: 801px)" srcset="assets/guirnalda-navidad-mediana.webp?v=20261208-navidad-6" width="2733" height="154"/>
+  <img src="assets/guirnalda-navidad.webp?v=20261208-navidad-3" width="1965" height="154" alt="" decoding="async"/>
+  </picture>
 </div>
 </header>
 <main id="contenido">
@@ -41,10 +55,12 @@
       </div>
     </div>
     <div class="hero-visual">
-      <video class="hero-sofa-clip" width="1244" height="936" muted playsinline loop preload="none" poster="assets/clip-sofa-video-poster.webp" aria-label="Clip, la mascota de Tamarindo, en un sillón verde mirando televisión y comiendo pochoclos" data-video-src="assets/clip-sofa-animado-sin-audio.mp4">
+      <div class="hero-video-frame">
+        <video class="hero-sofa-clip" width="1244" height="936" muted playsinline loop preload="none" poster="assets/clip-sofa-video-poster.webp?v=20261208-navidad-1" aria-label="Clip vestido de Papá Noel, junto a dos renos, un árbol de Navidad y un trineo con regalos" data-video-src="assets/clip-sofa-animado-sin-audio.mp4?v=20261208-navidad-1">
         
         Tu navegador no admite la reproducción de este video.
-      </video>
+        </video>
+      </div>
     </div>
   </div>
 </section>
@@ -64,9 +80,24 @@
   </div>
 </section>
 <section aria-labelledby="universo-title" class="section universe" id="universo">
-  <div class="universe-art" aria-hidden="true">
-    <img src="assets/catalogo-cohete-v09.webp" width="1670" height="942" alt="" loading="lazy" decoding="async" />
-  </div>
+<div class="universe-art universe-art--christmas" aria-hidden="true">
+  <svg class="christmas-flight-trail" viewBox="0 0 1000 600" preserveAspectRatio="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="christmas-trail-color" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6f34c"/><stop offset=".5" stop-color="#dffb8a"/><stop offset="1" stop-color="#d1f65d"/></linearGradient>
+      <clipPath id="christmas-sleigh-clip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.84H.54L.49 .85 .455 .83 .42 .78 .32 .862 .23 .927 .15 .966 .10 .966 .06 .923 .03 .81 0 .76Z"/></clipPath>
+      <clipPath id="christmas-cloud-clip" clipPathUnits="objectBoundingBox"><path d="M0 .41C.038 .28 .12 .126 .216 .143C.32 .137 .409 .228 .452 .463C.54 .396 .65 .5 .709 .729C.79 .633 .88 .715 .931 .995L1 1H0Z"/></clipPath>
+    </defs>
+    <path class="christmas-trail-glow" d="M 0 600 C 190 320 345 480 550 420 S 865 240 1000 0"/>
+    <path class="christmas-trail-rim" d="M 0 600 C 190 320 345 480 550 420 S 865 240 1000 0"/>
+    <path class="christmas-trail-fill" d="M 0 600 C 190 320 345 480 550 420 S 865 240 1000 0"/>
+    <path class="christmas-trail-dashes" d="M 0 600 C 190 320 345 480 550 420 S 865 240 1000 0"/>
+  </svg>
+  <img class="christmas-art-cloud" src="assets/catalogo-trineo-nube.webp?v=20261209-trineo" width="420" height="182" alt="" loading="lazy" decoding="async"/>
+  <img class="christmas-art-stars-left" src="assets/catalogo-trineo-estrellas-izq.webp?v=20261209-trineo" width="130" height="175" alt="" loading="lazy" decoding="async"/>
+  <img class="christmas-art-stars-bottom" src="assets/catalogo-trineo-estrellas-inf.webp?v=20261209-trineo" width="185" height="120" alt="" loading="lazy" decoding="async"/>
+  <img class="christmas-art-mobile" src="assets/catalogo-cohete-v09.webp?v=20261209-trineo" width="1670" height="942" alt="" loading="lazy" decoding="async"/>
+  <img class="christmas-art-sleigh" src="assets/catalogo-trineo-superior.webp?v=20261209-trineo" width="935" height="600" alt="" loading="lazy" decoding="async"/>
+</div>
 <div class="wrap">
 <div class="section-header"><div><h2 id="universo-title">Un universo de<br/><span class="text-orange">cosas bonitas.</span></h2></div></div>
 <div aria-label="Filtrar productos" class="filters material-filters universe-filters" role="group">
@@ -183,7 +214,7 @@
 </div>
 <section aria-labelledby="statement-title" class="statement"><div class="wrap statement-inner">
 <h2 id="statement-title">Lo imaginás.<br/><span>Lo personalizamos.</span></h2>
-<div class="statement-clip-wrap"><img alt="Clip sentado haciendo la seña de la paz y sosteniendo un balde de pochoclos" height="757" loading="lazy" decoding="async" src="assets/clip-sentado-paz-pochoclos.webp" width="650"/></div>
+<div class="statement-clip-wrap"><img alt="Clip vestido de Papá Noel, sentado, haciendo la seña de la paz y sosteniendo un regalo" height="1354" loading="lazy" decoding="async" src="assets/clip-sentado-paz-pochoclos.webp?v=20261208-navidad-3" width="1162"/></div>
 </div></section>
 <div class="color-wave color-wave--orange-out" aria-hidden="true">
   <svg focusable="false" viewBox="0 0 1440 68" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="#ff751f" d="M0 0 H1440 V32 C1280 62 1150 20 965 45 C790 67 620 25 440 49 C250 67 110 32 0 55 Z"/></svg>
@@ -390,7 +421,7 @@
     <div class="quote-left">
       <h2 id="presupuesto-title">¡Hagamos algo<br/><span class="text-purple">increíble!</span></h2>
       <div class="quote-video-wrap">
-        <video class="quote-idea-video" width="744" height="1236" muted loop playsinline preload="none" poster="assets/clip-idea-video-poster.webp" aria-label="Clip piensa una idea, se le enciende una lamparita y vuelve a su posición inicial" data-video-src="assets/clip-idea-animado-sin-audio.mp4">
+        <video class="quote-idea-video" width="1240" height="1668" muted loop playsinline preload="none" poster="assets/clip-idea-video-poster.webp?v=20261213-idea-2" aria-label="Clip vestido de Papá Noel sostiene un regalo, piensa una idea y enciende una lamparita" data-video-src="assets/clip-idea-animado-sin-audio.mp4?v=20261213-idea-2">
           
           Tu navegador no admite la reproducción de este video.
         </video>
@@ -475,7 +506,7 @@
 <section aria-labelledby="faq-title" class="faq section"><div class="wrap faq-inner"><div><h2 id="faq-title">¿Dudas?<span class="text-orange">Te leemos.</span></h2></div><div class="faq-list"><details><summary>¿Los diseños se pueden personalizar?<span aria-hidden="true">+</span></summary><p>Cada diseño es único y personalizado al gusto de cada cliente. ¡Contanos cuál es tu idea y nosotros te armamos una propuesta!</p></details><details><summary>¿Hacen agendas diarias, semanales y mensuales?<span aria-hidden="true">+</span></summary><p>Sí. También planners, registros docentes, agendas universitarias y otras propuestas de organización, con distintos formatos y tipos de encuadernación.</p></details><details><summary>¿Puedo elegir papel, gramaje y terminación?<span aria-hidden="true">+</span></summary><p>Podemos asesorarte según el uso, el diseño y las opciones de materiales disponibles. En la sección de materiales tenés una guía con ejemplos y gramajes.</p></details><details><summary>¿Hacen pedidos para escuelas o emprendimientos?<span aria-hidden="true">+</span></summary><p>Sí. Preparamos propuestas de egresaditos, eventos, recuerdos, packaging, etiquetas y piezas de papelería. Para cotizar, contanos cantidad, detalles y fecha estimada.</p></details></div></div></section>
 </main>
 <footer class="footer footer--violet" id="footer" aria-label="Pie de página de Tamarindo">
-  <img class="footer-waving-clip" alt="Clip, la mascota de Tamarindo, saludando" src="assets/clip-footer-saludando-visible.webp" width="682" height="1052" loading="lazy" decoding="async"/>
+  <img class="footer-waving-clip" alt="Clip, la mascota de Tamarindo, saludando" src="assets/clip-footer-saludando-visible.webp?v=20261208-navidad-1" width="1010" height="1558" loading="lazy" decoding="async"/>
   <div class="wrap footer-panel-wrap">
     <div class="footer-panel-main">
       <div class="footer-thanks">
@@ -521,7 +552,7 @@
     </a>
   </div>
   <button class="tamarindo-helper-avatar" id="tamarindo-helper-toggle" type="button" aria-label="Abrir o cerrar ayuda de Tamarindo" aria-expanded="true" aria-controls="tamarindo-helper-card" title="Ayuda rápida de Tamarindo">
-    <img src="assets/clip-chat-tamarindo.webp" alt="Clip de Tamarindo saludando" width="464" height="464" decoding="async"/>
+    <img src="assets/clip-chat-tamarindo.webp?v=20261208-navidad-1" alt="Clip de Tamarindo saludando" width="1254" height="1254" decoding="async"/>
   </button>
 </div>
 </div>
